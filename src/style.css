@@ -1,0 +1,106 @@
+:root {
+  --ink: #e8eefc;
+  --line: rgba(160, 190, 255, 0.35);
+  --glass: rgba(12, 18, 36, 0.55);
+  --accent: #ffb37a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #03040a;
+  color: var(--ink);
+  font: 15px/1.4 system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+button { font: inherit; color: inherit; background: var(--glass); border: 1px solid var(--line); touch-action: none; }
+
+#hud {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top));
+  left: calc(16px + env(safe-area-inset-left));
+  right: calc(16px + env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+#hud small { display: block; opacity: 0.7; }
+#hud b { font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1; }
+#reset { pointer-events: auto; border-radius: 22px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+
+#marker { position: fixed; left: 0; top: 0; pointer-events: none; text-align: center; }
+#marker-label {
+  position: absolute;
+  transform: translate(-50%, 16px);
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--accent);
+  text-shadow: 0 1px 4px #000;
+}
+#marker-arrow { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 2px solid var(--accent); border-radius: 50%; }
+#marker.off #marker-arrow { border: 0; border-radius: 0; background: var(--accent); clip-path: polygon(100% 50%, 0 0, 28% 50%, 0 100%); }
+
+#help {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 16px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  background: var(--glass);
+  border-radius: 12px;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+#help.gone { opacity: 0; }
+
+#touch { display: none; }
+.touch #touch { display: block; }
+.touch #help { bottom: calc(190px + env(safe-area-inset-bottom)); }
+#stick {
+  position: fixed;
+  left: calc(24px + env(safe-area-inset-left));
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  touch-action: none;
+}
+#knob {
+  position: absolute;
+  left: 38px;
+  top: 38px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(200, 218, 255, 0.55);
+  pointer-events: none;
+}
+#pedals {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right));
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+#pedals button { border-radius: 50%; width: 68px; height: 68px; font-size: 14px; }
+#pedals #thrust { width: 96px; height: 96px; font-size: 16px; border-color: var(--accent); }
+#pedals button.on { background: rgba(255, 179, 122, 0.45); }
+@media (max-height: 420px) {
+  .touch #help { bottom: calc(20px + env(safe-area-inset-bottom)); max-width: 40vw; }
+}
